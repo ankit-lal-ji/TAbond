@@ -1,0 +1,16 @@
+---
+- name: Create application directory
+  file:
+    path: /opt/node-app
+    state: directory
+    mode: '0755'
+
+- name: Copy application files
+  copy:
+    src: ../../../app/
+    dest: /opt/node-app/
+
+- name: Start application using Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: /opt/node-app
+    state: present

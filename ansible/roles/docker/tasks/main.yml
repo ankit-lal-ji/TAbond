@@ -1,0 +1,17 @@
+---
+- name: Install Docker
+  apt:
+    name: docker.io
+    state: present
+    update_cache: yes
+
+- name: Enable Docker service
+  service:
+    name: docker
+    enabled: yes
+    state: started
+
+- name: Install Docker Compose
+  apt:
+    name: docker-compose-v2
+    state: present

@@ -1,0 +1,22 @@
+---
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Copy Nginx configuration
+  template:
+    src: default.conf.j2
+    dest: /etc/nginx/sites-available/default
+
+- name: Enable Nginx service
+  service:
+    name: nginx
+    enabled: yes
+    state: started
+
+- name: Restart Nginx
+  service:
+    name: nginx
+    state: restarted
